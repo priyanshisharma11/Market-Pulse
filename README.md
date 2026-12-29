@@ -2,9 +2,12 @@
 
 **NIFTY 50 (`^NSEI`) Market Regime Detection & Markov Transition Forecasting**
 
-MarketPulse is an end-to-end quantitative machine learning project and interactive web terminal that identifies hidden equity market regimes across 11+ years of daily NIFTY 50 history (`2015-03-17` to `2026-12-28`, `2,873` trading sessions) using **K-Means**, **Gaussian Mixture Models (GMM)**, and **Gaussian Hidden Markov Models (HMM)**.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=github)](https://priyanshisharma11.github.io/Market-Pulse/)
+[![Deploy Workflow](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml/badge.svg)](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml)
 
-> **Live Dashboard (GitHub Pages):** `https://priyanshisharma11.github.io/Market-Pulse/`
+> **Live Demo:** [https://priyanshisharma11.github.io/Market-Pulse/](https://priyanshisharma11.github.io/Market-Pulse/)
+
+MarketPulse is an end-to-end quantitative machine learning project and interactive web terminal that identifies hidden equity market regimes across 11+ years of daily NIFTY 50 history (`2015-03-17` to `2026-12-28`, `2,873` trading sessions) using **K-Means**, **Gaussian Mixture Models (GMM)**, and **Gaussian Hidden Markov Models (HMM)**.
 
 ---
 
@@ -123,6 +126,6 @@ python scripts/export_dashboard_data.py
 This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically builds `frontend/` and publishes `frontend/dist` to **GitHub Pages** on every push to `main`.
 
 To activate GitHub Pages on the repository (one-time step by an admin if not already enabled):
-1. Open **Settings → Pages** in the GitHub repository.
+1. Open [Settings → Pages](https://github.com/priyanshisharma11/Market-Pulse/settings/pages) in the GitHub repository.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. The live site will publish at `https://priyanshisharma11.github.io/Market-Pulse/`.
+3. The live site will publish at [https://priyanshisharma11.github.io/Market-Pulse/](https://priyanshisharma11.github.io/Market-Pulse/).
