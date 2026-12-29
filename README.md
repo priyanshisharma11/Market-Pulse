@@ -2,12 +2,12 @@
 
 **NIFTY 50 (`^NSEI`) Market Regime Detection & Markov Transition Forecasting**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=github)](https://priyanshisharma11.github.io/Market-Pulse/)
-[![Deploy on Streamlit](https://img.shields.io/badge/Deploy%20on-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://share.streamlit.io/deploy?repository=priyanshisharma11/Market-Pulse&branch=main&mainModule=app.py)
-[![Deploy Workflow](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml/badge.svg)](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml)
+[![Frontend](https://img.shields.io/badge/Frontend-Live-22c55e?style=for-the-badge&logo=github)](https://priyanshisharma11.github.io/Market-Pulse/)
+[![ML Dashboard](https://img.shields.io/badge/ML%20Dashboard-Live-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://priyanshisharma11-market-pulse-app-n709ky.streamlit.app/)
+[![GitHub Actions](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml)
 
-> **Live Demo (GitHub Pages):** [https://priyanshisharma11.github.io/Market-Pulse/](https://priyanshisharma11.github.io/Market-Pulse/)  
-> **Streamlit Cloud App:** [One-click deploy `app.py` on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=priyanshisharma11/Market-Pulse&branch=main&mainModule=app.py)
+> **Live Frontend:** [Market-Pulse GitHub Pages](https://priyanshisharma11.github.io/Market-Pulse/)
+> **Live ML Dashboard:** [Market-Pulse Streamlit App](https://priyanshisharma11-market-pulse-app-n709ky.streamlit.app/)
 
 MarketPulse is an end-to-end quantitative machine learning project and interactive web terminal that identifies hidden equity market regimes across 11+ years of daily NIFTY 50 history (`2015-03-17` to `2026-12-28`, `2,873` trading sessions) using **K-Means**, **Gaussian Mixture Models (GMM)**, and **Gaussian Hidden Markov Models (HMM)**.
 
@@ -142,7 +142,7 @@ python scripts/export_dashboard_data.py
    - **Branch:** `main`
    - **Main file path:** `app.py`
    - **Advanced settings → Python version:** `3.11` or `3.12` (recommended for prebuilt wheels).
-3. Click **Deploy!**. Once live, replace the Streamlit link at the top of this README with your generated `https://<app-name>.streamlit.app` URL.
+3. Click **Deploy!**. The live dashboard is available at https://priyanshisharma11-market-pulse-app-n709ky.streamlit.app/.
 
 ### Option B: GitHub Pages (React Frontend)
 
