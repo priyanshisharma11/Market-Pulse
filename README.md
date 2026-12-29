@@ -3,9 +3,11 @@
 **NIFTY 50 (`^NSEI`) Market Regime Detection & Markov Transition Forecasting**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=github)](https://priyanshisharma11.github.io/Market-Pulse/)
+[![Deploy on Streamlit](https://img.shields.io/badge/Deploy%20on-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://share.streamlit.io/deploy?repository=priyanshisharma11/Market-Pulse&branch=main&mainModule=app.py)
 [![Deploy Workflow](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml/badge.svg)](https://github.com/priyanshisharma11/Market-Pulse/actions/workflows/deploy.yml)
 
-> **Live Demo:** [https://priyanshisharma11.github.io/Market-Pulse/](https://priyanshisharma11.github.io/Market-Pulse/)
+> **Live Demo (GitHub Pages):** [https://priyanshisharma11.github.io/Market-Pulse/](https://priyanshisharma11.github.io/Market-Pulse/)  
+> **Streamlit Cloud App:** [One-click deploy `app.py` on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=priyanshisharma11/Market-Pulse&branch=main&mainModule=app.py)
 
 MarketPulse is an end-to-end quantitative machine learning project and interactive web terminal that identifies hidden equity market regimes across 11+ years of daily NIFTY 50 history (`2015-03-17` to `2026-12-28`, `2,873` trading sessions) using **K-Means**, **Gaussian Mixture Models (GMM)**, and **Gaussian Hidden Markov Models (HMM)**.
 
@@ -50,6 +52,8 @@ Stationary equilibrium: `Bullish 29.4%` · `Bearish 27.7%` · `Sideways 39.2%` �
 
 ```text
 Market-Pulse/
+├── app.py                           # Interactive Streamlit + Plotly dashboard
+├── .streamlit/config.toml           # Dark quant-terminal theme for Streamlit
 ├── .github/workflows/deploy.yml     # Automated GitHub Pages CI/CD deployment
 ├── data/
 │   ├── raw/nifty50.csv              # Daily OHLCV NIFTY 50 source data
@@ -81,7 +85,14 @@ Market-Pulse/
 
 ## Local Development
 
-### 1. Run the Interactive Frontend
+### 1. Run the Streamlit Dashboard
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+### 2. Run the React Frontend
 
 ```bash
 cd frontend
@@ -96,7 +107,7 @@ npm run build
 npm run preview
 ```
 
-### 2. Re-export Verified Dashboard Data
+### 3. Re-export Verified Dashboard Data
 
 After re-running any Python model scripts, refresh the compact JSON datasets consumed by the frontend:
 
@@ -106,7 +117,7 @@ python scripts/export_dashboard_data.py
 
 The exporter verifies alignment across K-Means, GMM, and HMM CSVs and checks that the decoded HMM transition matrix reproduces `data/processed/transition_forecast.csv` within `< 1e-9` before writing `frontend/public/data/*.json`.
 
-### 3. Re-run the ML Pipeline (Optional)
+### 4. Re-run the ML Pipeline (Optional)
 
 ```bash
 pip install -r requirements.txt
@@ -123,7 +134,19 @@ python scripts/export_dashboard_data.py
 
 ## Deployment
 
-This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically builds `frontend/` and publishes `frontend/dist` to **GitHub Pages** on every push to `main`.
+### Option A: Streamlit Community Cloud (Recommended for `app.py`)
+
+1. Open the pre-filled deploy link: [Deploy MarketPulse on Streamlit Cloud](https://share.streamlit.io/deploy?repository=priyanshisharma11/Market-Pulse&branch=main&mainModule=app.py) (sign in with GitHub if prompted).
+2. Confirm settings:
+   - **Repository:** `priyanshisharma11/Market-Pulse`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+   - **Advanced settings → Python version:** `3.11` or `3.12` (recommended for prebuilt wheels).
+3. Click **Deploy!**. Once live, replace the Streamlit link at the top of this README with your generated `https://<app-name>.streamlit.app` URL.
+
+### Option B: GitHub Pages (React Frontend)
+
+This repository also includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically builds `frontend/` and publishes `frontend/dist` to **GitHub Pages** on every push to `main`.
 
 To activate GitHub Pages on the repository (one-time step by an admin if not already enabled):
 1. Open [Settings → Pages](https://github.com/priyanshisharma11/Market-Pulse/settings/pages) in the GitHub repository.
