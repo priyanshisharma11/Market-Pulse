@@ -298,11 +298,12 @@ export function PriceRegimeChart({
           const label = `${ev.label} (${fmtDate(ev.date)})`;
           const tw = ctx.measureText(label).width;
           const bx = Math.min(Math.max(ex - tw / 2, layout.padLeft + 4), size.width - layout.padRight - tw - 12);
+          const by = showSplit && eIdx >= splitIdx - 60 ? layout.padTop + 24 : layout.padTop + 4;
           ctx.fillStyle = isDark ? "rgba(13,19,32,0.92)" : "rgba(255,255,255,0.95)";
-          ctx.fillRect(bx - 4, layout.padTop + 2, tw + 12, 20);
+          ctx.fillRect(bx - 4, by, tw + 12, 20);
           ctx.fillStyle = isDark ? "#fde047" : "#a16207";
           ctx.textAlign = "left";
-          ctx.fillText(label, bx + 2, layout.padTop + 17);
+          ctx.fillText(label, bx + 2, by + 15);
         }
         ctx.restore();
       }

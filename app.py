@@ -80,17 +80,19 @@ st.markdown(
     """
 <style>
   .block-container {
-    padding-top: 1.25rem;
-    padding-bottom: 2rem;
-    max-width: 1420px;
+    padding-top: 3.15rem;
+    padding-bottom: 2.25rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 1440px;
   }
   .mp-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding-bottom: 0.9rem;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 0.85rem;
     margin-bottom: 1rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   }
@@ -98,19 +100,21 @@ st.markdown(
     display: flex;
     align-items: center;
     gap: 0.7rem;
+    min-width: 0;
   }
   .mp-title {
-    font-size: 1.35rem;
+    font-size: 1.38rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: #f1f5f9;
     margin: 0;
-    line-height: 1.15;
+    line-height: 1.2;
   }
   .mp-sub {
     font-size: 0.78rem;
     color: #8b9bb4;
-    margin: 0.15rem 0 0 0;
+    margin: 0.2rem 0 0 0;
+    line-height: 1.35;
   }
   .mp-ticker {
     display: inline-block;
@@ -128,10 +132,13 @@ st.markdown(
     background: #111827;
     border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 12px;
-    padding: 0.85rem 1rem;
+    padding: 0.85rem 0.95rem 0.8rem 0.95rem;
     position: relative;
     overflow: hidden;
-    height: 100%;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .mp-kpi-bar {
     position: absolute;
@@ -141,46 +148,74 @@ st.markdown(
     height: 2px;
   }
   .mp-kpi-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.055em;
     color: #8b9bb4;
+    line-height: 1.3;
     margin-bottom: 0.35rem;
+  }
+  .mp-kpi-valrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.45rem;
+    min-width: 0;
   }
   .mp-kpi-value {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 1.35rem;
+    font-size: clamp(1.05rem, 1.3vw, 1.28rem);
     font-weight: 700;
     color: #f1f5f9;
     line-height: 1.2;
+    word-break: break-word;
   }
   .mp-kpi-delta {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    margin-left: 0.4rem;
+    white-space: nowrap;
+    line-height: 1.2;
   }
   .mp-kpi-sub {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: #8b9bb4;
-    margin-top: 0.3rem;
+    margin-top: 0.35rem;
+    line-height: 1.35;
+  }
+  .mp-chart-head {
+    margin: 0.2rem 0 0.15rem 0;
+    line-height: 1.25;
+  }
+  .mp-chart-title {
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: #f1f5f9;
+    margin: 0;
+  }
+  .mp-chart-sub {
+    font-size: 0.73rem;
+    color: #8b9bb4;
+    margin: 0.15rem 0 0 0;
   }
   .mp-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.18rem 0.6rem;
+    padding: 0.18rem 0.58rem;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
     white-space: nowrap;
+    line-height: 1.25;
   }
   .mp-dot {
     width: 7px;
     height: 7px;
     border-radius: 999px;
     display: inline-block;
+    flex-shrink: 0;
   }
   .mp-banner {
     background: rgba(34, 197, 94, 0.07);
@@ -188,33 +223,49 @@ st.markdown(
     border-radius: 12px;
     padding: 0.9rem 1.15rem;
     margin-bottom: 1rem;
+    line-height: 1.45;
   }
   .mp-card {
     background: #111827;
     border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 12px;
-    padding: 0.9rem 1rem;
-    margin-bottom: 0.75rem;
+    padding: 0.85rem 0.95rem;
+    margin-bottom: 0.65rem;
+    line-height: 1.38;
   }
   .mp-horizon-card {
     background: #111827;
     border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 12px;
-    padding: 0.85rem 0.95rem;
+    padding: 0.8rem 0.85rem;
+    height: 100%;
   }
   .mp-horizon-highlight {
     background: rgba(56, 189, 248, 0.1);
     border: 1px solid rgba(56, 189, 248, 0.45);
     border-radius: 12px;
-    padding: 0.85rem 0.95rem;
+    padding: 0.8rem 0.85rem;
+    height: 100%;
   }
   div[data-testid="stTabs"] button {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.45rem 0.7rem;
+  }
+  div[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
   }
   div[data-testid="stSidebar"] {
     background-color: #0d1320;
     border-right: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  div[data-testid="stRadio"] > div {
+    gap: 0.35rem 0.75rem;
+    flex-wrap: wrap;
+  }
+  div[data-testid="stHorizontalBlock"] {
+    align-items: stretch;
   }
 </style>
 """,
@@ -312,26 +363,59 @@ def _profile_table(df: pd.DataFrame, regime_col: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _apply_plotly_theme(fig: go.Figure, height: int = 380) -> go.Figure:
+def _chart_heading(title: str, subtitle: str = "") -> None:
+    sub_html = f"<p class='mp-chart-sub'>{subtitle}</p>" if subtitle else ""
+    st.markdown(
+        f"<div class='mp-chart-head'><p class='mp-chart-title'>{title}</p>{sub_html}</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _apply_plotly_theme(
+    fig: go.Figure,
+    height: int = 380,
+    legend_pos: str = "bottom",
+    show_legend: bool = True,
+) -> go.Figure:
+    if not show_legend:
+        legend_cfg = dict()
+        top_m, bot_m = 20, 38
+    elif legend_pos == "top":
+        legend_cfg = dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.04,
+            xanchor="left",
+            x=0,
+            font=dict(size=11, color="#cbd5e1"),
+            bgcolor="rgba(0,0,0,0)",
+        )
+        top_m, bot_m = 60, 40
+    else:
+        legend_cfg = dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.26,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=11, color="#cbd5e1"),
+            bgcolor="rgba(0,0,0,0)",
+        )
+        top_m, bot_m = 20, 88
+
     fig.update_layout(
         template="plotly_dark",
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(17,24,39,0.55)",
-        font=dict(family="Inter, sans-serif", color="#cbd5e1", size=12),
-        margin=dict(l=46, r=20, t=42, b=36),
+        font=dict(family="Inter, sans-serif", color="#cbd5e1", size=11.5),
+        margin=dict(l=52, r=20, t=top_m, b=bot_m),
         hovermode="x unified",
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="left",
-            x=0,
-            bgcolor="rgba(0,0,0,0)",
-        ),
+        showlegend=show_legend,
+        legend=legend_cfg,
     )
-    fig.update_xaxes(showgrid=False, zeroline=False)
-    fig.update_yaxes(gridcolor="rgba(148,163,184,0.1)", zeroline=False)
+    fig.update_xaxes(showgrid=False, zeroline=False, automargin=True)
+    fig.update_yaxes(gridcolor="rgba(148,163,184,0.1)", zeroline=False, automargin=True)
     return fig
 
 
@@ -356,8 +440,10 @@ def _kpi_card_html(
     return (
         f"<div class='mp-kpi'>"
         f"<div class='mp-kpi-bar' style='background:{accent};'></div>"
+        f"<div>"
         f"<div class='mp-kpi-label'>{label}</div>"
-        f"<div><span class='mp-kpi-value'>{value}</span>{delta_html}</div>"
+        f"<div class='mp-kpi-valrow'><span class='mp-kpi-value'>{value}</span>{delta_html}</div>"
+        f"</div>"
         f"<div class='mp-kpi-sub'>{subtext}</div>"
         f"</div>"
     )
@@ -814,9 +900,15 @@ with tab_overview:
                 line_width=1,
                 line_dash="dash",
                 line_color="rgba(56,189,248,0.45)",
-                annotation_text="OUT-OF-SAMPLE TEST (20%)",
+                annotation_text="TEST (20%)",
                 annotation_position="top left",
-                annotation_font=dict(size=10, color="#38bdf8"),
+                annotation=dict(
+                    font=dict(size=10, color="#38bdf8"),
+                    bgcolor="rgba(8,12,20,0.82)",
+                    borderpad=3,
+                    yshift=-6,
+                    xshift=4,
+                ),
                 row=1,
                 col=1,
             )
@@ -831,6 +923,7 @@ with tab_overview:
                 row=1,
                 col=1,
             )
+            near_top = ev["close"] > view_df["close"].quantile(0.82)
             fig_price.add_trace(
                 go.Scatter(
                     x=[ev["date"]],
@@ -838,7 +931,7 @@ with tab_overview:
                     mode="markers+text",
                     name=ev["label"],
                     text=[ev["label"]],
-                    textposition="top center",
+                    textposition="bottom center" if near_top else "top center",
                     textfont=dict(color="#fde047", size=11),
                     marker=dict(color="#facc15", size=10, line=dict(color="#080c14", width=2)),
                     showlegend=False,
@@ -864,13 +957,14 @@ with tab_overview:
             )
             fig_price.update_yaxes(ticksuffix="%", row=2, col=1)
 
-        _apply_plotly_theme(fig_price, height=490 if show_drawdown else 400)
+        _chart_heading(
+            f"NIFTY 50 Price & {model_choice} Regime Timeline ({effective_tf})",
+            f"{len(view_df):,} trading sessions shown · Hover chart for daily values",
+        )
+        _apply_plotly_theme(fig_price, height=540 if show_drawdown else 430, legend_pos="bottom", show_legend=True)
         fig_price.update_layout(
-            title=dict(
-                text=f"NIFTY 50 Price & {model_choice} Regime Timeline ({effective_tf})",
-                font=dict(size=15, color="#f1f5f9"),
-                x=0,
-            ),
+            margin=dict(l=58, r=20, t=20, b=82),
+            legend=dict(y=-0.14 if show_drawdown else -0.18),
         )
         st.plotly_chart(fig_price, width="stretch")
 
@@ -896,13 +990,13 @@ with tab_overview:
         st.caption(f"Latest classification ({latest['date'].strftime('%d %b %Y')})")
         st.markdown(
             f"<div class='mp-card'>"
-            f"<div style='display:flex;justify-content:space-between;align-items:center;padding:0.3rem 0;border-bottom:1px solid rgba(148,163,184,0.12);'>"
+            f"<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem 0.5rem;padding:0.35rem 0;border-bottom:1px solid rgba(148,163,184,0.12);'>"
             f"<span style='font-size:0.8rem;'><strong>Gaussian HMM</strong></span>"
             f"{_regime_badge_html(str(latest['hmm_regime']), float(latest['hmm_confidence']))}</div>"
-            f"<div style='display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid rgba(148,163,184,0.12);'>"
+            f"<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem 0.5rem;padding:0.4rem 0;border-bottom:1px solid rgba(148,163,184,0.12);'>"
             f"<span style='font-size:0.8rem;'><strong>Gaussian Mixture</strong></span>"
             f"{_regime_badge_html(str(latest['gmm_regime_name']), float(latest['gmm_confidence']))}</div>"
-            f"<div style='display:flex;justify-content:space-between;align-items:center;padding:0.3rem 0;'>"
+            f"<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem 0.5rem;padding:0.35rem 0;'>"
             f"<span style='font-size:0.8rem;'><strong>K-Means</strong></span>"
             f"{_regime_badge_html(str(latest['kmeans_regime_name']))}</div>"
             f"</div>",
@@ -912,6 +1006,7 @@ with tab_overview:
         # Time in regime horizontal bar
         counts = master[active_col].value_counts()
         shares = [counts.get(lbl, 0) / len(master) * 100 for lbl in active_labels]
+        _chart_heading(f"Time in Regime ({model_choice})", "Share of all 2,873 trading days")
         fig_share = go.Figure(
             go.Bar(
                 x=shares,
@@ -920,22 +1015,23 @@ with tab_overview:
                 marker_color=[REGIME_COLORS.get(l, "#38bdf8") for l in active_labels],
                 text=[f"{s:.1f}%" for s in shares],
                 textposition="outside",
+                cliponaxis=False,
                 hovertemplate="%{y}: %{x:.1f}%<extra></extra>",
             )
         )
-        _apply_plotly_theme(fig_share, height=205)
-        fig_share.update_layout(
-            title=dict(text=f"Time in Regime ({model_choice})", font=dict(size=13), x=0),
-            margin=dict(l=10, r=42, t=34, b=16),
-            showlegend=False,
-        )
-        fig_share.update_xaxes(range=[0, max(shares) * 1.25], showticklabels=False)
+        _apply_plotly_theme(fig_share, height=205, show_legend=False)
+        fig_share.update_layout(margin=dict(l=10, r=62, t=12, b=16))
+        fig_share.update_xaxes(range=[0, max(shares) * 1.3], showticklabels=False)
         st.plotly_chart(fig_share, width="stretch")
 
     # Bottom row: Annual composition + Market Episodes
     b1, b2 = st.columns([1.45, 1], gap="medium")
     with b1:
         annual_df: pd.DataFrame = bundle["annual"]
+        _chart_heading(
+            "Annual HMM Regime Composition",
+            f"CAGR {cagr*100:.2f}% · All-Time High {master['close'].max():,.0f}",
+        )
         fig_annual = go.Figure()
         for lbl in state_labels:
             fig_annual.add_trace(
@@ -946,14 +1042,11 @@ with tab_overview:
                     marker_color=REGIME_COLORS.get(lbl, "#94a3b8"),
                 )
             )
-        _apply_plotly_theme(fig_annual, height=300)
+        _apply_plotly_theme(fig_annual, height=340, legend_pos="bottom", show_legend=True)
         fig_annual.update_layout(
             barmode="stack",
-            title=dict(
-                text=f"Annual HMM Regime Composition  ·  CAGR {cagr*100:.2f}%  ·  ATH {master['close'].max():,.0f}",
-                font=dict(size=14),
-                x=0,
-            ),
+            margin=dict(l=46, r=16, t=18, b=82),
+            legend=dict(y=-0.2),
         )
         st.plotly_chart(fig_annual, width="stretch")
 
@@ -962,8 +1055,8 @@ with tab_overview:
         for ev in events:
             st.markdown(
                 f"<div class='mp-card' style='padding:0.68rem 0.9rem;margin-bottom:0.55rem;'>"
-                f"<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;'>"
-                f"<div><strong style='font-size:0.82rem;color:#f1f5f9;'>{ev['label']}</strong>"
+                f"<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.35rem 0.5rem;'>"
+                f"<div style='min-width:0;'><strong style='font-size:0.82rem;color:#f1f5f9;'>{ev['label']}</strong>"
                 f"<div style='font-size:0.72rem;color:#8b9bb4;'>"
                 f"{ev['date'].strftime('%d %b %Y')} · Close {ev['close']:,.0f} · Vol {ev['volatility_20']*100:.1f}%"
                 f"</div></div>{_regime_badge_html(ev['regime'])}</div>"
@@ -1034,14 +1127,24 @@ with tab_forecast:
             line_color="#38bdf8",
             annotation_text=f"h = {horizon}d",
             annotation_position="top",
-            annotation_font=dict(color="#38bdf8", size=11),
+            annotation=dict(
+                font=dict(color="#38bdf8", size=11),
+                bgcolor="rgba(8,12,20,0.85)",
+                borderpad=3,
+                yshift=-4,
+            ),
         )
-        _apply_plotly_theme(fig_conv, height=320)
+        _chart_heading(
+            "State Probability Convergence Curve (0–60 Trading Days)",
+            "Probabilities converge smoothly toward the stationary equilibrium π∞",
+        )
+        _apply_plotly_theme(fig_conv, height=360, legend_pos="bottom", show_legend=True)
         fig_conv.update_layout(
-            title=dict(text="State Probability Convergence Curve (0–60 Trading Days)", font=dict(size=14), x=0),
+            margin=dict(l=52, r=20, t=22, b=96),
+            legend=dict(y=-0.28),
         )
-        fig_conv.update_yaxes(range=[0, 100], ticksuffix="%")
-        fig_conv.update_xaxes(title_text="Trading Days Ahead")
+        fig_conv.update_yaxes(range=[0, 106], ticksuffix="%")
+        fig_conv.update_xaxes(title_text="Trading Days Ahead", title_standoff=10)
         st.plotly_chart(fig_conv, width="stretch")
 
     with mat_col:
@@ -1070,16 +1173,20 @@ with tab_forecast:
                 zmax=zmax,
                 text=text_vals,
                 texttemplate="%{text}",
-                textfont=dict(size=12, color="white"),
-                colorbar=dict(title=color_bar_title),
+                textfont=dict(size=11.5, color="white"),
+                colorbar=dict(
+                    title=dict(text=color_bar_title, side="right", font=dict(size=11)),
+                    thickness=12,
+                    len=0.92,
+                ),
             )
         )
-        _apply_plotly_theme(fig_hm, height=285)
+        _apply_plotly_theme(fig_hm, height=300, show_legend=False)
         fig_hm.update_layout(
             xaxis_title="Next State",
             yaxis_title="Current State",
             hovermode="closest",
-            margin=dict(l=65, r=16, t=18, b=42),
+            margin=dict(l=80, r=48, t=18, b=54),
         )
         fig_hm.update_yaxes(autorange="reversed")
         st.plotly_chart(fig_hm, width="stretch")
@@ -1143,9 +1250,14 @@ with tab_forecast:
                 hovertemplate=f"{lbl}: %{{y:.1f}}%<extra></extra>",
             )
         )
-    _apply_plotly_theme(fig_prob, height=300)
+    _chart_heading(
+        "Causal Filtered HMM State Probabilities",
+        "Forward-algorithm posterior P(Sₜ = k | x₁…xₜ) with zero look-ahead bias",
+    )
+    _apply_plotly_theme(fig_prob, height=330, legend_pos="bottom", show_legend=True)
     fig_prob.update_layout(
-        title=dict(text="Causal Filtered HMM State Probabilities P(Sₜ = k | x₁…xₜ)", font=dict(size=14), x=0)
+        margin=dict(l=52, r=20, t=16, b=82),
+        legend=dict(y=-0.2),
     )
     fig_prob.update_yaxes(range=[0, 100], ticksuffix="%")
     st.plotly_chart(fig_prob, width="stretch")
@@ -1178,6 +1290,7 @@ with tab_models:
 
     with m1:
         sil = comp_df.dropna(subset=["Test Silhouette"])
+        _chart_heading("Test Silhouette Score", "Higher is better · static cohesion")
         fig_sil = go.Figure(
             go.Bar(
                 x=sil["Model"],
@@ -1185,15 +1298,17 @@ with tab_models:
                 marker_color=["#38bdf8", "#f59e0b"],
                 text=[f"{v:.4f}" for v in sil["Test Silhouette"]],
                 textposition="outside",
+                cliponaxis=False,
             )
         )
-        _apply_plotly_theme(fig_sil, height=260)
-        fig_sil.update_layout(title=dict(text="Test Silhouette Score (↑ better)", font=dict(size=13), x=0))
-        fig_sil.update_yaxes(range=[0, 0.38])
+        _apply_plotly_theme(fig_sil, height=280, show_legend=False)
+        fig_sil.update_layout(margin=dict(l=46, r=16, t=22, b=38))
+        fig_sil.update_yaxes(range=[0, 0.42])
         st.plotly_chart(fig_sil, width="stretch")
 
     with m2:
         ls = comp_df.dropna(subset=["Test Log Score"])
+        _chart_heading("Test Log Score", "Less negative is better · density fit")
         fig_ls = go.Figure(
             go.Bar(
                 x=ls["Model"],
@@ -1201,11 +1316,12 @@ with tab_models:
                 marker_color=["#a855f7", "#22c55e"],
                 text=[f"{v:.4f}" for v in ls["Test Log Score"]],
                 textposition="outside",
+                cliponaxis=False,
             )
         )
-        _apply_plotly_theme(fig_ls, height=260)
-        fig_ls.update_layout(title=dict(text="Test Log Score (less negative = better)", font=dict(size=13), x=0))
-        fig_ls.update_yaxes(range=[-5.0, 0])
+        _apply_plotly_theme(fig_ls, height=280, show_legend=False)
+        fig_ls.update_layout(margin=dict(l=46, r=16, t=22, b=38))
+        fig_ls.update_yaxes(range=[-5.4, 0.15])
         st.plotly_chart(fig_ls, width="stretch")
 
     with m3:
@@ -1214,19 +1330,24 @@ with tab_models:
         gmm_vc = tp["gmm_regime"].map(GMM_NAMES).value_counts()
         hmm_vc = tp["hmm_state"].map({i: state_labels[i] for i in range(4)}).value_counts()
 
-        cats = ["Bullish", "Bearish", "Sideways", "High Vol / Extreme"]
+        _chart_heading("Test-Set Regime Counts", "575 unseen out-of-sample sessions")
+        cats = ["Bullish", "Bearish", "Sideways", "High Vol"]
         fig_td = go.Figure()
-        cat_colors = {"Bullish": "#22c55e", "Bearish": "#ef4444", "Sideways": "#38bdf8", "High Vol / Extreme": "#a855f7"}
+        cat_colors = {"Bullish": "#22c55e", "Bearish": "#ef4444", "Sideways": "#38bdf8", "High Vol": "#a855f7"}
         for cat in cats:
             if cat == "Bearish":
                 ys = [km_vc.get("Bearish", 0), gmm_vc.get("Weak / Bearish", 0), hmm_vc.get("Bearish", 0)]
-            elif cat == "High Vol / Extreme":
+            elif cat == "High Vol":
                 ys = [km_vc.get("Extreme Bearish", 0), gmm_vc.get("Extreme Bearish", 0), hmm_vc.get("High Volatility", 0)]
             else:
                 ys = [km_vc.get(cat, 0), gmm_vc.get(cat, 0), hmm_vc.get(cat, 0)]
             fig_td.add_trace(go.Bar(x=["K-Means", "GMM", "HMM"], y=ys, name=cat, marker_color=cat_colors[cat]))
-        _apply_plotly_theme(fig_td, height=260)
-        fig_td.update_layout(barmode="stack", title=dict(text="Test-Set Regime Counts (575 days)", font=dict(size=13), x=0))
+        _apply_plotly_theme(fig_td, height=295, legend_pos="bottom", show_legend=True)
+        fig_td.update_layout(
+            barmode="stack",
+            margin=dict(l=46, r=16, t=18, b=92),
+            legend=dict(y=-0.24),
+        )
         st.plotly_chart(fig_td, width="stretch")
 
     # Agreement cards
@@ -1272,12 +1393,19 @@ with tab_models:
                 hovertemplate=f"{lbl} (%{{customdata}})<br>{FEATURE_LABELS[x_feat]}: %{{x:.4f}}<br>{FEATURE_LABELS[y_feat]}: %{{y:.4f}}<extra></extra>",
             )
         )
-    _apply_plotly_theme(fig_sc, height=390)
+    _chart_heading(
+        f"{scatter_model} Cluster Feature Space ({len(master):,} observations)",
+        f"{FEATURE_LABELS[x_feat]} vs {FEATURE_LABELS[y_feat]} colored by detected regime",
+    )
+    _apply_plotly_theme(fig_sc, height=430, legend_pos="bottom", show_legend=True)
     fig_sc.update_layout(
         hovermode="closest",
         xaxis_title=FEATURE_LABELS[x_feat],
         yaxis_title=FEATURE_LABELS[y_feat],
+        margin=dict(l=64, r=20, t=18, b=98),
+        legend=dict(y=-0.26),
     )
+    fig_sc.update_xaxes(title_standoff=10)
     st.plotly_chart(fig_sc, width="stretch")
 
     st.markdown(f"#### {scatter_model} Regime Statistical Profiles")
@@ -1293,6 +1421,7 @@ with tab_indicators:
 
     r1c1, r1c2 = st.columns(2, gap="medium")
     with r1c1:
+        _chart_heading("20-Day Annualized Volatility", f"Rolling σ(r) × √252 · mean {master['volatility_20'].mean()*100:.1f}%")
         fig_vol = go.Figure(
             go.Scatter(
                 x=idf["date"],
@@ -1305,12 +1434,13 @@ with tab_indicators:
             )
         )
         fig_vol.add_hline(y=master["volatility_20"].mean() * 100, line_dash="dash", line_color="#a855f7")
-        _apply_plotly_theme(fig_vol, height=270)
-        fig_vol.update_layout(title=dict(text="20-Day Annualized Volatility", font=dict(size=13), x=0))
+        _apply_plotly_theme(fig_vol, height=270, show_legend=False)
+        fig_vol.update_layout(margin=dict(l=52, r=18, t=16, b=36))
         fig_vol.update_yaxes(ticksuffix="%")
         st.plotly_chart(fig_vol, width="stretch")
 
     with r1c2:
+        _chart_heading("Relative Strength Index (RSI 14)", "Wilder EWM oscillator · 70 / 30 threshold bands")
         fig_rsi = go.Figure(
             go.Scatter(
                 x=idf["date"],
@@ -1322,13 +1452,14 @@ with tab_indicators:
         )
         fig_rsi.add_hline(y=70, line_dash="dot", line_color="#ef4444")
         fig_rsi.add_hline(y=30, line_dash="dot", line_color="#22c55e")
-        _apply_plotly_theme(fig_rsi, height=270)
-        fig_rsi.update_layout(title=dict(text="Relative Strength Index (RSI 14)", font=dict(size=13), x=0))
+        _apply_plotly_theme(fig_rsi, height=270, show_legend=False)
+        fig_rsi.update_layout(margin=dict(l=46, r=18, t=16, b=36))
         fig_rsi.update_yaxes(range=[10, 90])
         st.plotly_chart(fig_rsi, width="stretch")
 
     r2c1, r2c2 = st.columns(2, gap="medium")
     with r2c1:
+        _chart_heading("20-Day Price Momentum", "Trailing 20-session return (closeₜ / closeₜ₋₂₀ − 1)")
         fig_mom = go.Figure(
             go.Scatter(
                 x=idf["date"],
@@ -1341,12 +1472,13 @@ with tab_indicators:
             )
         )
         fig_mom.add_hline(y=0, line_color="rgba(148,163,184,0.4)")
-        _apply_plotly_theme(fig_mom, height=270)
-        fig_mom.update_layout(title=dict(text="20-Day Price Momentum", font=dict(size=13), x=0))
+        _apply_plotly_theme(fig_mom, height=270, show_legend=False)
+        fig_mom.update_layout(margin=dict(l=52, r=18, t=16, b=36))
         fig_mom.update_yaxes(ticksuffix="%")
         st.plotly_chart(fig_mom, width="stretch")
 
     with r2c2:
+        _chart_heading("Daily Return Distribution", "Full-sample histogram (±5% clipped tails)")
         clipped = np.clip(master["daily_return"].to_numpy() * 100, -5, 5)
         counts, edges = np.histogram(clipped, bins=28, range=(-5, 5))
         centers = (edges[:-1] + edges[1:]) / 2
@@ -1358,13 +1490,14 @@ with tab_indicators:
                 hovertemplate="Return: %{x:.2f}%<br>Days: %{y}<extra></extra>",
             )
         )
-        _apply_plotly_theme(fig_hist, height=270)
-        fig_hist.update_layout(title=dict(text="Daily Return Distribution (±5% clipped)", font=dict(size=13), x=0))
+        _apply_plotly_theme(fig_hist, height=270, show_legend=False)
+        fig_hist.update_layout(margin=dict(l=46, r=18, t=16, b=36))
         fig_hist.update_xaxes(ticksuffix="%")
         st.plotly_chart(fig_hist, width="stretch")
 
     r3c1, r3c2 = st.columns([1.15, 1], gap="medium")
     with r3c1:
+        _chart_heading("Feature Correlation Matrix (Pearson r)", "Pairwise linear correlation across all 5 engineered features")
         corr = master[FEATURES].corr()
         short_f = ["Return", "Vol 20D", "Mom 20D", "Price/SMA20", "RSI 14"]
         fig_corr = go.Figure(
@@ -1377,11 +1510,16 @@ with tab_indicators:
                 zmax=1,
                 text=[[f"{v:.2f}" for v in row] for row in corr.values],
                 texttemplate="%{text}",
-                textfont=dict(size=12, color="white"),
+                textfont=dict(size=11.5, color="white"),
+                colorbar=dict(
+                    title=dict(text="r", side="right", font=dict(size=11)),
+                    thickness=12,
+                    len=0.92,
+                ),
             )
         )
-        _apply_plotly_theme(fig_corr, height=320)
-        fig_corr.update_layout(title=dict(text="Feature Correlation Matrix (Pearson r)", font=dict(size=13), x=0), hovermode="closest")
+        _apply_plotly_theme(fig_corr, height=345, show_legend=False)
+        fig_corr.update_layout(hovermode="closest", margin=dict(l=88, r=48, t=18, b=58))
         fig_corr.update_yaxes(autorange="reversed")
         st.plotly_chart(fig_corr, width="stretch")
 

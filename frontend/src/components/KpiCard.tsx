@@ -42,12 +42,14 @@ export function KpiCard({
         </span>
         {icon && <span className="text-[var(--text-muted)] opacity-80">{icon}</span>}
       </div>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className="font-mono-num text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="font-mono-num text-xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-[22px]">
           {value}
         </span>
         {delta && (
-          <span className={`font-mono-num text-xs font-medium ${toneClass}`}>{delta}</span>
+          <span className={`font-mono-num text-xs font-medium whitespace-nowrap ${toneClass}`}>
+            {delta}
+          </span>
         )}
       </div>
       {subtext && <p className="mt-1.5 text-xs text-[var(--text-muted)]">{subtext}</p>}
